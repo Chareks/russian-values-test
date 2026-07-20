@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Russian Values — тест на политическую идеологию</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0c1a;
+  --card:rgba(255,255,255,0.045);
+  --card-border:rgba(255,255,255,0.09);
+  --text:#f4f4fb;
+  --text-dim:#a6a3c2;
+  --text-faint:#716e91;
+  --track:#232238;
+  --purple:#8b7cf6;
+  --green:#34d399;
+  --white-dot:#ffffff;
+  --c1:#3b82f6;
+  --c2:#f59e0b;
+  --c3:#38bdf8;
+  --c4:#ef4a6d;
+  --c5:#fb923c;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(ellipse 900px 700px at 8% 8%, rgba(139,92,220,0.30), transparent 60%),
+    radial-gradient(ellipse 900px 700px at 95% 90%, rgba(30,180,170,0.20), transparent 60%),
+    var(--bg);
+  min-height:100vh;
+}
+.wrap{max-width:900px;margin:0 auto;padding:56px 24px 100px;}
+.top-tag{
+  font-size:12px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--text-faint); font-weight:600;
+  display:flex; justify-content:space-between; margin-bottom:44px;
+}
+.top-tag span:last-child{color:var(--purple);}
+
+/* screens */
+.screen{display:none;}
+.screen.active{display:block; animation:fadeUp .5s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+/* cover */
+.badge{
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(139,124,246,0.12);
+  border:1px solid rgba(139,124,246,0.35);
+  color:var(--purple);
+  font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+  padding:7px 14px; border-radius:100px;
+  margin-bottom:24px;
+}
+h1.title{
+  font-size:clamp(38px,7vw,60px);
+  font-weight:900;
+  letter-spacing:-0.02em;
+  line-height:1.04;
+  margin:0 0 16px;
+  background:linear-gradient(90deg, #ffffff 20%, #b9aefc 60%, #34d399 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.lede{
+  font-size:17px; line-height:1.7; color:var(--text-dim);
+  max-width:560px; margin:0 0 36px;
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--card-border);
+  border-radius:20px;
+  padding:clamp(24px,4vw,40px);
+  backdrop-filter:blur(6px);
+}
+.axes-grid{
+  display:grid; grid-template-columns:1fr 1fr; gap:12px 20px;
+  margin:26px 0 0;
+}
+.axis-chip{
+  display:flex; justify-content:space-between; align-items:center;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:12px;
+  padding:12px 16px;
+  font-size:13.5px;
+}
+.axis-chip b{color:var(--text); font-weight:600;}
+.axis-chip .arrow{color:var(--text-faint); font-size:12px;}
+.meta-row{
+  display:flex; gap:28px; margin-top:28px; flex-wrap:wrap;
+  font-size:13px; color:var(--text-faint); font-weight:600;
+}
+.meta-row b{color:var(--text);}
+.btn{
+  display:inline-flex; align-items:center; gap:10px;
+  background:linear-gradient(90deg,var(--purple),#6ee7b7);
+  color:#0d0c1a;
+  border:none; border-radius:100px;
+  font-family:'Inter',sans-serif; font-weight:800; font-size:14.5px;
+  padding:16px 30px;
+  cursor:pointer;
+  transition:transform .15s ease, box-shadow .2s ease;
+  box-shadow:0 8px 30px rgba(139,124,246,0.25);
+}
+.btn:hover{transform:translateY(-2px); box-shadow:0 12px 34px rgba(139,124,246,0.35);}
+.btn-ghost{
+  background:transparent; color:var(--text);
+  border:1px solid var(--card-border);
+  box-shadow:none;
+}
+.btn-ghost:hover{background:rgba(255,255,255,0.06); transform:none; box-shadow:none;}
+.btn-row{text-align:center; margin-top:34px;}
+
+/* progress */
+.progress-wrap{display:flex; align-items:center; gap:16px; margin-bottom:36px;}
+.progress-track{flex:1; height:6px; border-radius:6px; background:var(--track); overflow:hidden;}
+.progress-fill{height:100%; border-radius:6px; background:linear-gradient(90deg,var(--purple),var(--green)); transition:width .35s ease;}
+.progress-label{font-size:12.5px; font-weight:700; color:var(--text-faint); white-space:nowrap;}
+
+/* question */
+.q-eyebrow{font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:16px;}
+.q-eyebrow .l{color:var(--green);}
+.q-eyebrow .sep{color:var(--text-faint); margin:0 6px;}
+.q-eyebrow .r{color:var(--purple);}
+.q-text{font-size:clamp(21px,3.4vw,27px); font-weight:600; line-height:1.42; margin:0 0 40px;}
+.scale{display:flex; justify-content:space-between; gap:6px;}
+.scale-btn{
+  flex:1; display:flex; flex-direction:column; align-items:center; gap:10px;
+  background:none; border:none; cursor:pointer; padding:6px 2px 0;
+}
+.scale-dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--text-faint); transition:all .15s ease;}
+.scale-btn:nth-child(1) .scale-dot,.scale-btn:nth-child(2) .scale-dot,.scale-btn:nth-child(3) .scale-dot{border-color:#8b7cf6;}
+.scale-btn:nth-child(5) .scale-dot,.scale-btn:nth-child(6) .scale-dot,.scale-btn:nth-child(7) .scale-dot{border-color:#34d399;}
+.scale-btn:hover .scale-dot{transform:scale(1.2);}
+.scale-btn.selected .scale-dot{background:#fff; border-color:#fff; transform:scale(1.25); box-shadow:0 0 14px rgba(255,255,255,0.5);}
+.scale-label{font-size:9.5px; font-weight:600; text-transform:uppercase; letter-spacing:.02em; color:var(--text-faint); text-align:center; line-height:1.25; min-height:24px;}
+.scale-ends{display:flex; justify-content:space-between; font-size:11px; font-weight:700; color:var(--text-faint); margin-top:12px; text-transform:uppercase; letter-spacing:.05em;}
+.q-nav{display:flex; justify-content:space-between; margin-top:30px;}
+.link-btn{background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:13px;font-weight:700;letter-spacing:.03em;color:var(--text-faint);padding:8px 0;}
+.link-btn:hover{color:var(--text);}
+.link-btn:disabled{opacity:.25; cursor:default;}
+.link-btn:disabled:hover{color:var(--text-faint);}
+
+/* results */
+.result-tag{font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--text-faint); margin-bottom:10px;}
+h2.result-title{font-size:clamp(28px,5vw,42px); font-weight:800; margin:0 0 30px; line-height:1.12;}
+h2.result-title span{
+  background:linear-gradient(90deg,#fff,#b9aefc,#6ee7b7);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.result-desc{font-size:15.5px; line-height:1.7; color:var(--text-dim); max-width:600px; margin:0 0 40px;}
+
+.radars{display:flex; gap:20px; flex-wrap:wrap; justify-content:center; margin-bottom:10px;}
+.radar-block{flex:1; min-width:260px; text-align:center;}
+.radar-title{font-size:15px; font-weight:800; margin-bottom:14px;}
+.radar-title.green{color:var(--green);}
+.radar-title.purple{color:var(--purple);}
+canvas{display:block; margin:0 auto; max-width:100%;}
+
+.sliders{margin-top:44px; display:flex; flex-direction:column; gap:26px;}
+.slider-row{display:flex; align-items:center; gap:14px; font-size:13.5px;}
+.slider-side{min-width:118px; display:flex; align-items:center; gap:8px; font-weight:600; color:var(--text-dim); white-space:nowrap;}
+.slider-side b{color:var(--text); font-weight:800; font-size:14px;}
+.slider-side.left{justify-content:flex-start;}
+.slider-side.right{justify-content:flex-end;}
+.slider-mid{flex:1; position:relative; height:6px; border-radius:6px; background:var(--track);}
+.slider-fill{position:absolute; left:0; top:0; height:100%; border-radius:6px;}
+.slider-dot{position:absolute; top:50%; width:16px; height:16px; border-radius:50%; background:#fff; transform:translate(-50%,-50%); box-shadow:0 0 0 4px rgba(255,255,255,0.12);}
+
+.section-title{font-size:13px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--text-faint); margin:52px 0 18px;}
+.match-row{display:grid; grid-template-columns:30px 1fr 64px; gap:14px; align-items:center; padding:14px 4px; border-bottom:1px solid rgba(255,255,255,0.07); cursor:pointer; border-radius:10px;}
+.match-row:hover{background:rgba(255,255,255,0.03);}
+.match-rank{color:var(--text-faint); font-weight:700; font-size:13px;}
+.match-name{font-size:15.5px; font-weight:600;}
+.match-pct{text-align:right; font-weight:800; font-size:14px; color:var(--green);}
+.match-bar-wrap{grid-column:1/-1; height:5px; background:var(--track); border-radius:5px; margin-top:6px; display:none;}
+.match-row.open .match-bar-wrap{display:block;}
+.match-bar{height:100%; border-radius:5px; background:linear-gradient(90deg,var(--purple),var(--green));}
+.match-desc{grid-column:1/-1; display:none; font-size:13.8px; color:var(--text-dim); line-height:1.6; padding-top:8px;}
+.match-row.open .match-desc{display:block;}
+
+.full-list-toggle{text-align:center; margin:26px 0 6px;}
+.footer-note{margin-top:60px; padding-top:22px; border-top:1px solid rgba(255,255,255,0.08); font-size:12px; color:var(--text-faint); text-align:center; line-height:1.7;}
+
+@media (max-width:640px){
+  .axes-grid{grid-template-columns:1fr;}
+  .scale-label{font-size:8.5px;}
+  .slider-side{min-width:84px; font-size:12px;}
+  .slider-side b{font-size:12.5px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-tag"><span>RUSSIAN VALUES</span><span>8VALUES-RU</span></div>
+
+  <!-- COVER -->
+  <section class="screen active" id="screen-cover">
+    <div class="badge">● тест по методике 8values</div>
+    <h1 class="title">Russian Values</h1>
+    <p class="lede">Определите свою российскую политическую идеологию. 30 утверждений, 5 осей координат, 33 идеологии — от марксизма-ленинизма до царизма.</p>
+    <div class="card">
+      <div class="axes-grid">
+        <div class="axis-chip"><b>Охранительство</b><span class="arrow">↔</span><b>Оппозиционность</b></div>
+        <div class="axis-chip"><b>Суверенитет</b><span class="arrow">↔</span><b>Зависимость</b></div>
+        <div class="axis-chip"><b>Непримиримость</b><span class="arrow">↔</span><b>Сменовеховство</b></div>
+        <div class="axis-chip"><b>Авторитаризм</b><span class="arrow">↔</span><b>Демократия</b></div>
+        <div class="axis-chip"><b>Декоммунизация</b><span class="arrow">↔</span><b>Консервация</b></div>
+      </div>
+      <div class="meta-row">
+        <span><b>30</b> вопросов</span>
+        <span><b>~6</b> минут</span>
+        <span><b>33</b> идеологии в базе</span>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" onclick="startTest()">Начать тест →</button>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="screen" id="screen-quiz">
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-label" id="progressLabel">1 / 30</div>
+    </div>
+    <div class="card">
+      <div class="q-eyebrow"><span class="l" id="qAxisLeft">ОХРАНИТЕЛЬСТВО</span><span class="sep">/</span><span class="r" id="qAxisRight">ОППОЗИЦИОННОСТЬ</span></div>
+      <p class="q-text" id="qText">—</p>
+      <div class="scale" id="scaleRow"></div>
+      <div class="scale-ends"><span>не согласен</span><span>согласен</span></div>
+    </div>
+    <div class="q-nav">
+      <button class="link-btn" id="btnPrev" onclick="prevQuestion()" disabled>← Назад</button>
+      <button class="link-btn" id="btnSkip" onclick="skipQuestion()">Пропустить →</button>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="screen" id="screen-results">
+    <div class="result-tag">МОЙ ПРОФИЛЬ:</div>
+    <h2 class="result-title">Вы — <span id="topName">—</span></h2>
+    <p class="result-desc" id="topDesc"></p>
+
+    <div class="radars">
+      <div class="radar-block">
+        <div class="radar-title green">Полюс охранительства</div>
+        <canvas id="radarLeft" width="360" height="330"></canvas>
+      </div>
+      <div class="radar-block">
+        <div class="radar-title purple">Полюс оппозиции</div>
+        <canvas id="radarRight" width="360" height="330"></canvas>
+      </div>
+    </div>
+
+    <div class="sliders" id="sliders"></div>
+
+    <div class="section-title">Ближайшие идеологии</div>
+    <div id="matchList"></div>
+
+    <div class="full-list-toggle">
+      <button class="link-btn" onclick="toggleFullList()" id="fullListBtn">Показать все 33 идеологии ↓</button>
+    </div>
+    <div id="fullList" style="display:none;"></div>
+
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="restartTest()">Пройти заново</button>
+    </div>
+    <div class="footer-note">
+      RUSSIAN VALUES — неофициальный образовательный проект по мотивам 8values.<br>
+      Результат отражает близость формулировок, а не оценку личности проходящего.
+    </div>
+  </section>
+</div>
+
+<script>
+/* ============ DATA ============ */
+const AXES = [
+  {id:'A', left:'Охранительство', right:'Оппозиционность', color:'#3b82f6'},
+  {id:'B', left:'Суверенитет',    right:'Зависимость',      color:'#f59e0b'},
+  {id:'C', left:'Непримиримость', right:'Сменовеховство',   color:'#38bdf8'},
+  {id:'D', left:'Авторитаризм',   right:'Демократия',       color:'#ef4a6d'},
+  {id:'E', left:'Декоммунизация', right:'Консервация',      color:'#fb923c'}
+];
+
+const QUESTIONS = [
+  {axis:'A', dir:1,  text:"Нынешняя российская власть проводит губительную для страны политику, и её необходимо сменить."},
+  {axis:'B', dir:1,  text:"России следует глубже интегрироваться в западные экономические и политические институты."},
+  {axis:'C', dir:1,  text:"Нужно принять произошедшие исторические перемены и прагматично строить будущее, не оглядываясь на старые обиды."},
+  {axis:'D', dir:1,  text:"Свободные конкурентные выборы важнее стабильности, которую даёт сильная единоличная власть."},
+  {axis:'E', dir:1,  text:"Советский период истории заслуживает прежде всего гордости, а не осуждения."},
+
+  {axis:'A', dir:-1, text:"Несмотря на отдельные недостатки, нынешнюю власть в целом стоит поддерживать ради стабильности."},
+  {axis:'B', dir:-1, text:"Россия должна опираться прежде всего на собственные силы, а не на иностранных партнёров."},
+  {axis:'C', dir:-1, text:"Компромисс с идейными противниками равносилен предательству собственных принципов."},
+  {axis:'D', dir:-1, text:"В сложные для страны времена централизованная власть важнее демократических процедур."},
+  {axis:'E', dir:-1, text:"Символы и наследие советской эпохи стоит убрать из общественного пространства."},
+
+  {axis:'A', dir:1,  text:"Критика действующей власти — это патриотический долг гражданина."},
+  {axis:'B', dir:1,  text:"Западные институты и практики управления — образец, к которому стоит стремиться."},
+  {axis:'C', dir:1,  text:"Разумнее договариваться с оппонентами, чем вести с ними бескомпромиссную борьбу."},
+  {axis:'D', dir:1,  text:"Разделение властей и независимые суды необходимы, даже если это замедляет принятие решений."},
+  {axis:'E', dir:1,  text:"Плановая экономика и социальные гарантии советского типа были благом для общества."},
+
+  {axis:'A', dir:-1, text:"Смена власти в нынешних условиях приведёт лишь к хаосу и потере управляемости страной."},
+  {axis:'B', dir:-1, text:"Иностранное влияние на внутреннюю политику страны нужно последовательно ограничивать."},
+  {axis:'C', dir:-1, text:"Историческая правда требует не примирения, а борьбы до конца за свои идеалы."},
+  {axis:'D', dir:-1, text:"Страной должен управлять сильный лидер, способный принимать решения без долгих согласований."},
+  {axis:'E', dir:-1, text:"Преступления советского режима должны быть полностью и однозначно осуждены."},
+
+  {axis:'A', dir:1,  text:"Существующие государственные институты нуждаются в коренном пересмотре."},
+  {axis:'B', dir:1,  text:"Участие в международных организациях важнее полной самостоятельности во внешней политике."},
+  {axis:'C', dir:1,  text:"Идеология должна гибко подстраиваться под меняющуюся реальность."},
+  {axis:'D', dir:1,  text:"Оппозиция должна иметь реальную возможность прийти к власти через честные выборы."},
+  {axis:'E', dir:1,  text:"Распад СССР — это трагедия, а не освобождение."},
+
+  {axis:'A', dir:-1, text:"Государственные институты заслуживают доверия и лояльности со стороны граждан."},
+  {axis:'B', dir:-1, text:"Технологическая и экономическая независимость важнее выгод от глобальной интеграции."},
+  {axis:'C', dir:-1, text:"Любые уступки в принципиальных вопросах ведут к идейному перерождению."},
+  {axis:'D', dir:-1, text:"Чрезмерные политические свободы ведут к хаосу и ослаблению государства."},
+  {axis:'E', dir:-1, text:"Современная Россия должна окончательно порвать с советским прошлым и его институтами."}
+];
+
+const IDEOLOGIES = [
+  {name:"Марксизм-Ленинизм", s:{A:65,B:25,C:15,D:20,E:92}, desc:"Революционная теория, объединяющая идеи Маркса и Ленина: диктатура пролетариата, плановая экономика, авангардная роль партии."},
+  {name:"Марксизм", s:{A:75,B:70,C:50,D:55,E:58}, desc:"Классическое учение о классовой борьбе, отмене частной собственности на средства производства и построении бесклассового общества."},
+  {name:"Национал-Большевизм", s:{A:70,B:10,C:10,D:15,E:78}, desc:"Синтез левой революционности и русского имперского национализма, соединяющий советскую эстетику с идеей великой державы."},
+  {name:"Национал-Патриотизм", s:{A:42,B:18,C:32,D:32,E:56}, desc:"Идеология, ставящая во главу угла защиту национальных интересов и традиций при сочетании элементов разных экономических моделей."},
+  {name:"Русский Социализм", s:{A:55,B:22,C:35,D:45,E:68}, desc:"Народническая традиция, соединяющая идеалы социальной справедливости с русской общинностью и самобытностью."},
+  {name:"Социал-Патриотизм", s:{A:45,B:22,C:40,D:50,E:64}, desc:"Левая идеология, совмещающая заботу о социальном государстве с патриотической риторикой и умеренным национализмом."},
+  {name:"Сталинизм", s:{A:55,B:8,C:6,D:6,E:96}, desc:"Модель управления и экономики периода И. Сталина: жёсткая централизация, форсированная индустриализация, культ вождя."},
+  {name:"Троцкизм", s:{A:85,B:78,C:12,D:62,E:42}, desc:"Течение марксизма, настаивающее на перманентной мировой революции и критикующее бюрократическое перерождение советского государства."},
+  {name:"Либертарианство", s:{A:80,B:85,C:78,D:90,E:10}, desc:"Философия минимального государства, свободного рынка и максимальной личной свободы граждан."},
+  {name:"Большевизм", s:{A:50,B:18,C:10,D:14,E:86}, desc:"Революционное течение российской социал-демократии, взявшее курс на слом старого государства и построение советской власти."},
+  {name:"Меньшевизм", s:{A:60,B:55,C:55,D:70,E:50}, desc:"Умеренное крыло российской социал-демократии, выступавшее за поэтапные, легальные реформы вместо немедленной революции."},
+  {name:"Национал-Демократия", s:{A:80,B:35,C:55,D:85,E:20}, desc:"Идеология сочетания демократических институтов с приоритетом интересов этнического большинства."},
+  {name:"Русская Социал-Демократия", s:{A:70,B:65,C:60,D:85,E:36}, desc:"Европейская модель демократического социализма применительно к российским условиям: рынок, соцгарантии, парламентаризм."},
+  {name:"Путинизм", s:{A:6,B:24,C:64,D:22,E:55}, desc:"Прагматичная модель управления современной Россией: сильная исполнительная власть, управляемая многопартийность, ставка на стабильность."},
+  {name:"Суверенная Демократия", s:{A:12,B:15,C:60,D:40,E:50}, desc:"Концепция особого, самостоятельного пути демократического развития России без копирования западных моделей."},
+  {name:"Русский Фашизм", s:{A:65,B:6,C:10,D:6,E:16}, desc:"Крайне правая идеология корпоративного государства, вождизма и этнического национализма."},
+  {name:"Рашизм", s:{A:6,B:6,C:16,D:6,E:66}, desc:"Термин для описания агрессивной державно-имперской идеологии, совмещающей крайний национализм с милитаризмом."},
+  {name:"Евразийство", s:{A:30,B:10,C:20,D:22,E:66}, desc:"Геополитическая доктрина об особой, незападной цивилизационной судьбе России и постсоветского пространства."},
+  {name:"Социзм", s:{A:55,B:45,C:50,D:65,E:60}, desc:"Гибридная модель, сочетающая элементы социалистического планирования с рыночными механизмами."},
+  {name:"Русский Ирредентизм", s:{A:36,B:10,C:10,D:26,E:55}, desc:"Идеология воссоединения территорий с преимущественно русским населением в границах единого государства."},
+  {name:"Русский Национализм", s:{A:50,B:15,C:22,D:40,E:40}, desc:"Идеология приоритета интересов и самоопределения русского народа как государствообразующей нации."},
+  {name:"Русский Либерализм", s:{A:75,B:80,C:70,D:90,E:15}, desc:"Классическая либеральная традиция в России: права человека, рыночная экономика, парламентская демократия."},
+  {name:"Навальнизм", s:{A:92,B:60,C:26,D:92,E:25}, desc:"Оппозиционное движение, соединяющее антикоррупционную повестку с требованиями честных выборов и верховенства права."},
+  {name:"Ельцинизм", s:{A:40,B:76,C:86,D:75,E:10}, desc:"Модель 1990-х годов: рыночные реформы, приватизация и ускоренная интеграция России в западные институты."},
+  {name:"Неонацизм", s:{A:70,B:5,C:6,D:4,E:20}, desc:"Крайне правая идеология, опирающаяся на расовую иерархию и идеи национал-социализма XX века."},
+  {name:"Необольшевизм", s:{A:60,B:16,C:16,D:20,E:85}, desc:"Современное переосмысление большевистских идей с сохранением революционной риторики в новых условиях."},
+  {name:"Социальный Консерватизм", s:{A:26,B:30,C:56,D:46,E:56}, desc:"Идеология защиты традиционных социальных институтов, семьи и религии при умеренной государственной опеке."},
+  {name:"Советизм", s:{A:55,B:16,C:20,D:26,E:96}, desc:"Ностальгическая приверженность институтам и ценностям советского государства как образцу устройства общества."},
+  {name:"Космизм", s:{A:50,B:50,C:60,D:60,E:56}, desc:"Русская философская традиция, рассматривающая освоение космоса и науку как путь преображения человека и общества."},
+  {name:"Биокосмизм", s:{A:55,B:45,C:56,D:56,E:60}, desc:"Направление космизма начала XX века, соединявшее идеи бессмертия, воскрешения и покорения космоса с революционной политикой."},
+  {name:"Русский Консерватизм", s:{A:22,B:26,C:46,D:36,E:36}, desc:"Традиционалистская идеология, опирающаяся на религию, историческую преемственность и постепенность перемен."},
+  {name:"Царизм", s:{A:42,B:20,C:15,D:10,E:10}, desc:"Монархическая идеология, видящая идеалом государственного устройства самодержавную власть и сословную традицию."},
+  {name:"Неосоветизм", s:{A:40,B:16,C:26,D:20,E:90}, desc:"Современное течение, стремящееся воссоздать элементы советской государственности и экономики в изменившихся условиях."}
+];
+
+const SCALE_LABELS = ["Совершенно не согласен","Не согласен","Скорее не согласен","Нейтрально","Скорее согласен","Согласен","Совершенно согласен"];
+
+/* ============ STATE ============ */
+let current = 0;
+const answers = new Array(QUESTIONS.length).fill(null);
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function startTest(){ current = 0; showScreen('screen-quiz'); renderQuestion(); }
+
+function renderQuestion(){
+  const q = QUESTIONS[current];
+  const axis = AXES.find(a=>a.id===q.axis);
+  document.getElementById('qAxisLeft').textContent = axis.left.toUpperCase();
+  document.getElementById('qAxisRight').textContent = axis.right.toUpperCase();
+  document.getElementById('qText').textContent = q.text;
+
+  const row = document.getElementById('scaleRow');
+  row.innerHTML = '';
+  for(let v=-3; v<=3; v++){
+    const btn = document.createElement('button');
+    btn.className = 'scale-btn';
+    btn.type = 'button';
+    if(answers[current]===v) btn.classList.add('selected');
+    btn.innerHTML = `<div class="scale-dot"></div><div class="scale-label">${v===-3||v===3? SCALE_LABELS[v+3]: (v===0?'Нейтрально':'')}</div>`;
+    btn.onclick = ()=>{ answers[current]=v; nextQuestion(); };
+    row.appendChild(btn);
+  }
+
+  document.getElementById('progressLabel').textContent = `${current+1} / ${QUESTIONS.length}`;
+  document.getElementById('progressFill').style.width = `${(current/QUESTIONS.length)*100}%`;
+  document.getElementById('btnPrev').disabled = current===0;
+  document.getElementById('btnSkip').textContent = current===QUESTIONS.length-1 ? "Пропустить и завершить →" : "Пропустить →";
+}
+
+function nextQuestion(){ if(current < QUESTIONS.length-1){ current++; renderQuestion(); } else { finishTest(); } }
+function prevQuestion(){ if(current>0){ current--; renderQuestion(); } }
+function skipQuestion(){ answers[current] = answers[current]===null ? 0 : answers[current]; nextQuestion(); }
+
+/* ============ SCORING ============ */
+function computeScores(){
+  const sums = {A:0,B:0,C:0,D:0,E:0};
+  QUESTIONS.forEach((q,i)=>{ const a = answers[i]===null?0:answers[i]; sums[q.axis]+=q.dir*a; });
+  const scores = {};
+  AXES.forEach(ax=>{ scores[ax.id] = Math.round(((sums[ax.id]+18)/36)*100); });
+  return scores;
+}
+function matchPercent(userScores, ideoScores){
+  let diffSum = 0;
+  AXES.forEach(ax=>{ diffSum += Math.abs(userScores[ax.id]-ideoScores[ax.id]); });
+  return Math.max(0, 100 - (diffSum/AXES.length));
+}
+
+function finishTest(){
+  const scores = computeScores();
+  const ranked = IDEOLOGIES.map(ideo=>({...ideo, pct: matchPercent(scores, ideo.s)})).sort((a,b)=>b.pct-a.pct);
+
+  document.getElementById('topName').textContent = ranked[0].name;
+  document.getElementById('topDesc').textContent = ranked[0].desc;
+
+  renderSliders(scores);
+  drawRadar('radarLeft', scores, 'left');
+  drawRadar('radarRight', scores, 'right');
+
+  const listEl = document.getElementById('matchList');
+  listEl.innerHTML = '';
+  ranked.slice(0,10).forEach((ideo, idx)=> listEl.appendChild(buildMatchRow(ideo, idx+1)));
+
+  const fullEl = document.getElementById('fullList');
+  fullEl.innerHTML = '';
+  ranked.forEach((ideo, idx)=> fullEl.appendChild(buildMatchRow(ideo, idx+1)));
+
+  showScreen('screen-results');
+}
+
+function renderSliders(scores){
+  const wrap = document.getElementById('sliders');
+  wrap.innerHTML = '';
+  AXES.forEach(ax=>{
+    const right = scores[ax.id];
+    const left = 100-right;
+    const row = document.createElement('div');
+    row.className = 'slider-row';
+    row.innerHTML = `
+      <div class="slider-side left">${ax.left} <b>${left}%</b></div>
+      <div class="slider-mid">
+        <div class="slider-fill" style="width:${right}%; background:${ax.color};"></div>
+        <div class="slider-dot" style="left:${right}%;"></div>
+      </div>
+      <div class="slider-side right"><b>${right}%</b> ${ax.right}</div>
+    `;
+    wrap.appendChild(row);
+  });
+}
+
+function buildMatchRow(ideo, rank){
+  const row = document.createElement('div');
+  row.className = 'match-row';
+  row.innerHTML = `
+    <div class="match-rank">${String(rank).padStart(2,'0')}</div>
+    <div class="match-name">${ideo.name}</div>
+    <div class="match-pct">${ideo.pct.toFixed(1)}%</div>
+    <div class="match-bar-wrap"><div class="match-bar" style="width:${ideo.pct}%"></div></div>
+    <div class="match-desc">${ideo.desc}</div>
+  `;
+  row.onclick = ()=> row.classList.toggle('open');
+  return row;
+}
+
+function toggleFullList(){
+  const el = document.getElementById('fullList');
+  const btn = document.getElementById('fullListBtn');
+  const open = el.style.display === 'none';
+  el.style.display = open ? 'block' : 'none';
+  btn.textContent = open ? "Скрыть полный список ↑" : "Показать все 33 идеологии ↓";
+}
+
+function restartTest(){ answers.fill(null); current = 0; showScreen('screen-cover'); }
+
+/* ============ RADAR ============ */
+function drawRadar(canvasId, scores, side){
+  const canvas = document.getElementById(canvasId);
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const cx = W/2, cy = H/2 + 6;
+  const R = Math.min(W,H)/2 - 62;
+  const n = AXES.length;
+  const color = side==='left' ? '#34d399' : '#8b7cf6';
+  const fillColor = side==='left' ? 'rgba(52,211,153,0.16)' : 'rgba(139,124,246,0.18)';
+
+  ctx.clearRect(0,0,W,H);
+
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+  ctx.lineWidth = 1;
+  for(let ring=1; ring<=4; ring++){
+    const r = R*ring/4;
+    ctx.beginPath();
+    for(let i=0;i<=n;i++){
+      const ang = -Math.PI/2 + i*2*Math.PI/n;
+      const x = cx + r*Math.cos(ang), y = cy + r*Math.sin(ang);
+      if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+  }
+
+  ctx.font = "700 11px 'Inter', sans-serif";
+  ctx.textAlign = 'center';
+  AXES.forEach((ax,i)=>{
+    const ang = -Math.PI/2 + i*2*Math.PI/n;
+    const x2 = cx + R*Math.cos(ang), y2 = cy + R*Math.sin(ang);
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(x2,y2); ctx.stroke();
+    const lx = cx + (R+42)*Math.cos(ang);
+    const ly = cy + (R+42)*Math.sin(ang);
+    ctx.fillStyle = '#e6e5f2';
+    ctx.fillText(side==='left'?ax.left:ax.right, lx, ly);
+  });
+
+  ctx.beginPath();
+  AXES.forEach((ax,i)=>{
+    const raw = side==='left' ? (100-scores[ax.id]) : scores[ax.id];
+    const val = raw/100;
+    const ang = -Math.PI/2 + i*2*Math.PI/n;
+    const r = R*val;
+    const x = cx + r*Math.cos(ang), y = cy + r*Math.sin(ang);
+    if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  });
+  ctx.closePath();
+  ctx.fillStyle = fillColor;
+  ctx.fill();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  AXES.forEach((ax,i)=>{
+    const raw = side==='left' ? (100-scores[ax.id]) : scores[ax.id];
+    const val = raw/100;
+    const ang = -Math.PI/2 + i*2*Math.PI/n;
+    const r = R*val;
+    const x = cx + r*Math.cos(ang), y = cy + r*Math.sin(ang);
+    ctx.beginPath(); ctx.arc(x,y,4,0,2*Math.PI); ctx.fillStyle = color; ctx.fill();
+  });
+}
+</script>
+</body>
+</html>
